@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Quản Lý Shop</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+<body class="admin-body">
+
+    <header class="main-header admin-header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <a href="index.html">ADMIN | QUẢN LÝ SHOP</a>
+                </div>
+                <div class="header-actions">
+                    <div class="user-menu-wrapper" onclick="toggleUserMenu()">
+                        <div class="user-info-brief">
+                            <span class="user-avatar-qu">A</span>
+                            <span class="username-brief">Admin</span>
+                            <span class="balance-brief"></span>
+                            <i class="fas fa-caret-down"></i>
+                        </div>
+                        <div class="user-dropdown-content" id="userDropdown">
+                            <a href="index.html"><i class="fas fa-home"></i> Trang chủ</a>
+                            <a href="admin.html" class="admin-link-dropdown" style="display: none;"><i class="fas fa-cog"></i> Admin Panel</a> 
+                            <a href="#logout"><i class="fas fa-sign-out-alt"></i> Đăng xuất</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="page-container">
+        <div class="container">
+            <h2 class="section-title admin-title"><i class="fas fa-tachometer-alt"></i> Bảng Điều Khiển Admin</h2>
+
+            <div class="tab-menu">
+                <button id="admin-tab-products" onclick="switchAdminTab('products')" class="active">
+                    <i class="fas fa-box"></i> Sản phẩm
+                </button>
+                <button id="admin-tab-deposits" onclick="switchAdminTab('deposits')">
+                    <i class="fas fa-money-check-alt"></i> Duyệt Nạp tiền
+                </button>
+                <button id="admin-tab-pending-orders" onclick="switchAdminTab('pending-orders')">
+                    <i class="fas fa-box-open"></i> Quản lý Đơn hàng
+                </button>
+                <button id="admin-tab-users" onclick="switchAdminTab('users')">
+                    <i class="fas fa-users"></i> Người dùng
+                </button>
+                <button id="admin-tab-all-transactions" onclick="switchAdminTab('all-transactions')">
+                    <i class="fas fa-history"></i> Tất cả Giao dịch
+                </button>
+            </div>
+
+            <div id="product-management" class="tab-content">
+                <div class="admin-form-container">
+                    <h3 class="form-section-title"><i class="fas fa-plus-circle"></i> Thêm Sản Phẩm Mới</h3>
+                    
+                    <form id="addProductForm">
+                        <div class="checkout-form-group">
+                            <label for="productName">Tên sản phẩm:</label>
+                            <input type="text" id="productName" required>
+                        </div>
+                        <div class="checkout-form-group">
+                            <label for="productPrice">Giá bán (VNĐ):</label>
+                            <input type="number" id="productPrice" required min="1000">
+                        </div>
+                        <div class="checkout-form-group">
+                            <label for="productImage">Ảnh sản phẩm:</label>
+                            <input type="file" id="productImage" accept="image/*" required>
+                        </div>
+                        <div class="checkout-form-group">
+                            <label for="productLabel">Nhãn dán (VD: SALE, MỚI):</label>
+                            <input type="text" id="productLabel" placeholder="Để trống nếu không có nhãn">
+                        </div>
+                        <div class="checkout-form-group">
+                            <label for="productIsHot">Sản phẩm HOT (Hiển thị nổi bật):</label>
+                            <select id="productIsHot" required>
+                                <option value="false">Không</option>
+                                <option value="true">Có</option>
+                            </select>
+                        </div>
+                        
+                        <div class="checkout-form-group">
+                            <label for="productCapacities">
+                                Tùy chọn Dung lượng (Capacity) & Giá điều chỉnh: 
+                                <small style="font-weight: normal; color: #6c757d;">(Dùng dấu phẩy "," để ngăn cách. VD: 128GB, 256GB(+500000))</small>
+                            </label>
+                            <input type="text" id="productCapacities" placeholder="VD: 128GB, 256GB(+500000)" value="">
+                        </div>
+
+                        <div class="checkout-form-group">
+                            <label for="productColors">
+                                Tùy chọn Màu sắc (Colors):
+                                <small style="font-weight: normal; color: #6c757d;">(Dùng dấu phẩy "," để ngăn cách. VD: Đen, Trắng, Xanh Navy)</small>
+                            </label>
+                            <input type="text" id="productColors" placeholder="VD: Đen, Trắng" value="">
+                        </div>
+                        <button type="submit" class="cta-button topup-btn" style="width: 100%; margin-top: 20px;">
+                            <i class="fas fa-upload"></i> THÊM SẢN PHẨM
+                        </button>
+                    </form>
+                </div>
+                
+                <h3 class="form-section-title"><i class="fas fa-clipboard-list"></i> Danh Sách Sản Phẩm</h3>
+                <div class="admin-table-container">
+                    <table class="admin-table history-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Tên sản phẩm</th>
+                                <th>Giá bán</th>
+                                <th>Tùy chọn</th>
+                                <th>Thao tác</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-product-table-body">
+                            </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="deposit-management" class="tab-content" style="display: none;">
+                <h3 class="form-section-title"><i class="fas fa-bell"></i> Yêu Cầu Nạp Tiền Đang Chờ</h3>
+                <div class="admin-table-container">
+                    <table class="admin-table history-table">
+                        <thead>
+                            <tr>
+                                <th>ID Giao dịch</th>
+                                <th>Thời gian</th>
+                                <th>Tên người dùng</th>
+                                <th>Số tiền</th>
+                                <th>Tên người gửi</th>
+                                <th>Thao tác</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-deposit-table-body">
+                            </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <div id="pending-orders-management" class="tab-content" style="display: none;">
+                <h3 class="form-section-title"><i class="fas fa-box-open"></i> Danh Sách Đơn Hàng Chờ Duyệt</h3>
+                <div class="admin-table-container">
+                    <table class="admin-table history-table">
+                        <thead>
+                            <tr>
+                                <th>ID Đơn hàng</th>
+                                <th>Thời gian</th>
+                                <th>Tên khách hàng</th>
+                                <th>Sản phẩm</th>
+                                <th>Giá trị</th>
+                                <th>Chi tiết (SL/Màu)</th>
+                                <th>Thao tác</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-order-table-body">
+                            </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <div id="user-management" class="tab-content" style="display: none;">
+                <div class="admin-form-container">
+                    <h3 class="form-section-title"><i class="fas fa-wallet"></i> Quản Lý Số Dư Thủ Công</h3>
+                    
+                    <form id="manage-balance-form">
+                        <div class="checkout-form-group">
+                            <label for="balance-target-username">Chọn Người Dùng:</label>
+                            <select id="balance-target-username" required>
+                                <option value="" disabled selected>Chọn người dùng</option>
+                            </select>
+                        </div>
+                        <div class="checkout-form-group">
+                            <label for="balance-operation">Thao tác:</label>
+                            <select id="balance-operation" required>
+                                <option value="add">Cộng tiền (+)</option>
+                                <option value="subtract">Trừ tiền (-)</option>
+                            </select>
+                        </div>
+                        <div class="checkout-form-group">
+                            <label for="balance-amount">Số tiền (VNĐ):</label>
+                            <input type="number" id="balance-amount" required min="1000">
+                        </div>
+                        <button type="submit" class="cta-button login-btn" style="width: 100%; margin-top: 20px;">
+                            <i class="fas fa-sync-alt"></i> CẬP NHẬT SỐ DƯ
+                        </button>
+                    </form>
+                </div>
+                
+                <h3 class="form-section-title"><i class="fas fa-user-friends"></i> Danh Sách Người Dùng (Không bao gồm Admin)</h3>
+                <div class="admin-table-container">
+                    <table class="admin-table history-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Tên đăng nhập</th>
+                                <th>Số dư</th>
+                                <th>Quyền hạn</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-user-list-body">
+                            </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="transactions-all-management" class="tab-content" style="display: none;">
+                <h3 class="form-section-title"><i class="fas fa-exchange-alt"></i> Tất Cả Giao Dịch Mua Hàng</h3>
+                <div class="admin-table-container">
+                    <table class="admin-table history-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Thời gian</th>
+                                <th>Tên người dùng</th>
+                                <th>Sản phẩm</th>
+                                <th>Giá trị</th>
+                                <th>Trạng thái</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-all-transactions-body">
+                            </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container">
+            <p>&copy; 2025 Quản Lý Shop. Thiết kế bởi Admin.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thanh Toán - MuaVoucher.Shop</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="container header-content">
+            <div class="logo">
+                <a href="index.html">MuaVoucher.Shop</a>
+            </div>
+            <div class="header-actions">
+                <div class="login-btn-placeholder">
+                    <a href="napthe.html" class="cta-button topup-btn"><i class="fas fa-wallet"></i> NẠP TIỀN</a>
+                    <button class="cta-button login-btn" onclick="openModal()"><i class="fas fa-sign-in-alt"></i> ĐĂNG NHẬP</button>
+                </div>
+
+                <div class="user-menu-wrapper" onclick="toggleUserMenu()">
+                    <div class="user-info-brief">
+                        <div class="user-avatar-qu">A</div>
+                        <div>
+                            <span class="username-brief">User Name</span>
+                            <span class="balance-brief">0 VNĐ</span>
+                        </div>
+                        <i class="fas fa-caret-down" style="color: var(--text-color); margin-left: 10px;"></i>
+                    </div>
+                    
+                    <div class="user-dropdown-content" id="userDropdown">
+                        <a href="napthe.html"><i class="fas fa-coins"></i> Nạp Tiền</a>
+                        <a href="history.html"><i class="fas fa-receipt"></i> Lịch sử giao dịch</a>
+                        <a href="admin.html" class="admin-link-dropdown" style="display: none;"><i class="fas fa-shield-alt"></i> Quản trị Admin</a>
+                        <a href="#logout"><i class="fas fa-sign-out-alt"></i> Đăng xuất</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="page-container">
+        <div class="container" style="max-width: 700px;">
+            <h2 class="section-title">
+                <i class="fas fa-credit-card"></i> XÁC NHẬN VÀ THANH TOÁN
+            </h2>
+
+            <form id="checkout-form" class="tab-content">
+                <div class="checkout-section">
+                    <h3 class="form-section-title">THÔNG TIN SẢN PHẨM</h3>
+                    <div class="info-group">
+                        <p><strong>Tên sản phẩm:</strong> <span id="checkout-product-name">...</span></p>
+                        <p><strong>Giá trị:</strong> <span id="checkout-product-price" style="color: var(--accent-color); font-weight: bold;">...</span></p>
+                        <p style="font-size: 14px; color: var(--secondary-color);">*Lưu ý: Giá có thể thay đổi tùy theo tùy chọn bên dưới.</p>
+                    </div>
+                </div>
+                
+                <div class="checkout-section" id="configurable-options">
+                    </div>
+
+                <div class="checkout-section">
+                    <h3 class="form-section-title">ĐIỀN THÔNG TIN NHẬN HÀNG</h3>
+                    
+                    <div class="checkout-form-group">
+                        <label for="recipientName">TÊN NGƯỜI NHẬN HÀNG:</label>
+                        <input type="text" id="recipientName" placeholder="Tên người nhận hàng" required>
+                    </div>
+
+                    <div class="checkout-form-group">
+                        <label for="recipientPhone">SỐ ĐIỆN THOẠI NHẬN HÀNG:</label>
+                        <input type="tel" id="recipientPhone" placeholder="Nhập SĐT nhận hàng" required>
+                    </div>
+                    
+                    <div class="checkout-form-group">
+                        <label for="recipientAddress">ĐỊA CHỈ NHẬN HÀNG / GHI CHÚ:</label>
+                        <input type="text" id="recipientAddress" placeholder="Nhập Địa chỉ nhận hàng hoặc Email/Ghi chú" required>
+                    </div>
+                    
+                    <div class="checkout-form-group">
+                        <label for="voucherCode">Mã Giảm Giá (Nếu Có):</label>
+                        <input type="text" id="voucherCode" placeholder="Nhập Mã Giảm Giá (Nếu Có)..." disabled>
+                    </div>
+                </div>
+
+                <button type="submit" class="cta-button buy-btn" style="background-color: var(--failed-color); padding: 15px; font-size: 18px; margin-top: 30px;">
+                    MUA NGAY / THANH TOÁN
+                </button>
+            </form>
+            
+            <p style="text-align: center; margin-top: 20px;"><a href="index.html" style="color: var(--primary-color);">Quay lại trang chủ</a></p>
+        </div>
+    </section>
+
+    <div id="authModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" id="modalCloseBtn" onclick="closeModal()">&times;</span>
+            <div class="auth-form-switcher">
+                <button id="switch-to-login" class="active" onclick="switchForm('login')">ĐĂNG NHẬP</button>
+                <button id="switch-to-register" onclick="switchForm('register')">ĐĂNG KÝ</button>
+            </div>
+            <div id="loginFormContainer" class="auth-form-container active">
+                <form id="loginForm" class="auth-form">
+                    <label for="loginUsername">Tên đăng nhập:</label>
+                    <input type="text" id="loginUsername" placeholder="Nhập tên đăng nhập" required>
+                    <label for="loginPassword">Mật khẩu:</label>
+                    <input type="password" id="loginPassword" placeholder="Nhập mật khẩu" required>
+                    <button type="submit">ĐĂNG NHẬP</button>
+                </form>
+            </div>
+            <div id="registerFormContainer" class="auth-form-container">
+                <form id="registerForm" class="auth-form">
+                    <label for="registerUsername">Tên đăng nhập (4-16 ký tự):</label>
+                    <input type="text" id="registerUsername" placeholder="Tên đăng nhập" minlength="4" maxlength="16" required>
+                    <label for="registerPassword">Mật khẩu (ít nhất 6 ký tự):</label>
+                    <input type="password" id="registerPassword" placeholder="Mật khẩu" minlength="6" required>
+                    <label for="registerConfirmPassword">Xác nhận mật khẩu:</label>
+                    <input type="password" id="registerConfirmPassword" placeholder="Xác nhận mật khẩu" required>
+                    <button type="submit">ĐĂNG KÝ</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

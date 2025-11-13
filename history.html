@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lịch Sử Giao Dịch - MuaVoucher.Shop</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="container header-content">
+            <div class="logo">
+                <a href="index.html">MuaVoucher.Shop</a>
+            </div>
+
+            <nav class="main-nav">
+                <a href="index.html"><i class="fas fa-home"></i> Trang Chủ</a>
+                <a href="napthe.html"><i class="fas fa-wallet"></i> Nạp Tiền</a>
+                <a href="history.html" class="active"><i class="fas fa-history"></i> Lịch Sử</a>
+                <a href="admin.html" class="admin-btn" style="display: none;"><i class="fas fa-shield-alt"></i> ADMIN</a>
+            </nav>
+
+            <div class="header-actions">
+                <div class="login-btn-placeholder">
+                    <button class="cta-button" onclick="openModal()">
+                        <i class="fas fa-user"></i> ĐĂNG NHẬP
+                    </button>
+                </div>
+                <div class="user-menu-wrapper" onclick="toggleUserMenu()" style="display: none;">
+                    <div class="user-info-brief">
+                        <span class="username-brief"></span>
+                        <span class="balance-brief"></span>
+                    </div>
+                    <div class="user-avatar-qu">Q</div>
+                    <div id="userDropdown" class="user-dropdown-content">
+                        <a href="napthe.html"><i class="fas fa-wallet"></i> Nạp Tiền</a>
+                        <a href="history.html"><i class="fas fa-history"></i> Lịch Sử Giao Dịch</a>
+                        <a href="admin.html" class="admin-link-dropdown" style="display: none;"><i class="fas fa-shield-alt"></i> Quản lý Admin</a>
+                        <a href="#" class="logout-link" onclick="handleLogout()"><i class="fas fa-sign-out-alt"></i> Đăng Xuất</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="page-container">
+        <div class="container">
+            <h2 class="section-title"><i class="fas fa-history"></i> LỊCH SỬ GIAO DỊCH</h2>
+
+            <div class="page-layout">
+                <div class="tab-menu">
+                    <button id="tab-transactions" class="active" onclick="switchHistoryTab('transactions')">
+                        <i class="fas fa-shopping-bag"></i> Mua Hàng
+                    </button>
+                    <button id="tab-deposits" onclick="switchHistoryTab('deposits')">
+                        <i class="fas fa-money-bill-alt"></i> Nạp Tiền
+                    </button>
+                </div>
+
+                <div id="transactions-content" style="display: block;">
+                    </div>
+
+                <div id="deposits-content" style="display: none;">
+                    </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="main-footer">
+        <div class="container">
+            &copy; 2025 MuaVoucher.Shop. All rights reserved.
+        </div>
+    </footer>
+    
+    <script src="script.js"></script>
+    </body>
+</html>

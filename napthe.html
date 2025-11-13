@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nạp Tiền - MuaVoucher.Shop</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="container header-content">
+            <div class="logo">
+                <a href="index.html">MuaVoucher.Shop</a>
+            </div>
+
+            <nav class="main-nav">
+                <a href="index.html"><i class="fas fa-home"></i> Trang Chủ</a>
+                <a href="napthe.html" class="active"><i class="fas fa-wallet"></i> Nạp Tiền</a>
+                <a href="history.html"><i class="fas fa-history"></i> Lịch Sử</a>
+                <a href="admin.html" class="admin-btn" style="display: none;"><i class="fas fa-shield-alt"></i> ADMIN</a>
+            </nav>
+
+            <div class="header-actions">
+                <div class="login-btn-placeholder">
+                    <button class="cta-button" onclick="openModal()">
+                        <i class="fas fa-user"></i> ĐĂNG NHẬP
+                    </button>
+                </div>
+                <div class="user-menu-wrapper" onclick="toggleUserMenu()" style="display: none;">
+                    <div class="user-info-brief">
+                        <span class="username-brief"></span>
+                        <span class="balance-brief"></span>
+                    </div>
+                    <div class="user-avatar-qu">Q</div>
+                    <div id="userDropdown" class="user-dropdown-content">
+                        <a href="napthe.html"><i class="fas fa-wallet"></i> Nạp Tiền</a>
+                        <a href="history.html"><i class="fas fa-history"></i> Lịch Sử Giao Dịch</a>
+                        <a href="admin.html" class="admin-link-dropdown" style="display: none;"><i class="fas fa-shield-alt"></i> Quản lý Admin</a>
+                        <a href="#" class="logout-link" onclick="handleLogout()"><i class="fas fa-sign-out-alt"></i> Đăng Xuất</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="page-container">
+        <div class="container">
+            <h2 class="section-title"><i class="fas fa-wallet"></i> NẠP TIỀN QUA CHUYỂN KHOẢN</h2>
+
+            <div class="page-layout deposit-form-container">
+                <div class="deposit-info-box">
+                    <h4><i class="fas fa-exclamation-circle"></i> QUAN TRỌNG: LƯU Ý KHI CHUYỂN KHOẢN</h4>
+                    <p>Vui lòng chuyển khoản đúng số tiền và **ĐÚNG NỘI DUNG** để hệ thống tự động xử lý.</p>
+                    <p>Nếu sai nội dung, giao dịch sẽ được xử lý thủ công (mất thời gian).</p>
+                    <div class="bank-details">
+                        <p>Ngân hàng: VIETCOMBANK</p>
+                        <p>Số tài khoản: <span style="color: var(--failed-color);">0123 456 789</span></p>
+                        <p>Tên tài khoản: NGUYEN VAN A</p>
+                    </div>
+                </div>
+
+                <form id="deposit-form">
+                    <label for="deposit-amount">Số tiền muốn nạp (Tối thiểu 10.000 VNĐ):</label>
+                    <input type="number" id="deposit-amount" placeholder="Nhập số tiền" min="10000" required>
+
+                    <label for="deposit-sender-name">Tên người chuyển khoản (Đúng như trên thẻ/ứng dụng banking):</label>
+                    <input type="text" id="deposit-sender-name" placeholder="Ví dụ: NGUYEN VAN B" required>
+
+                    <label for="deposit-content">Nội dung chuyển khoản (Tự động tạo):</label>
+                    <input type="text" id="deposit-content" value="NAPTIEN [Tên đăng nhập của bạn]" disabled>
+
+                    <button type="submit" class="cta-button topup-btn" style="width: 100%; margin-top: 20px;">
+                        <i class="fas fa-paper-plane"></i> GỬI YÊU CẦU NẠP TIỀN
+                    </button>
+                </form>
+            </div>
+
+        </div>
+    </section>
+
+    <footer class="main-footer">
+        <div class="container">
+            &copy; 2025 MuaVoucher.Shop. All rights reserved.
+        </div>
+    </footer>
+    
+    <script src="script.js"></script>
+    <script>
+        // Cập nhật nội dung chuyển khoản tự động
+        document.addEventListener('DOMContentLoaded', () => {
+            const user = getCurrentUser();
+            const contentInput = document.getElementById('deposit-content');
+            if (contentInput && user) {
+                contentInput.value = `NAPTIEN ${user.username.toUpperCase()}`;
+            } else if (contentInput) {
+                contentInput.value = "Vui lòng ĐĂNG NHẬP để có nội dung chuyển khoản";
+            }
+        });
+    </script>
+    </body>
+</html>
